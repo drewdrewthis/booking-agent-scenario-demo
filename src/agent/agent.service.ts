@@ -13,6 +13,15 @@ export class AgentService {
     private readonly messageStore: MessageStoreService,
   ) {}
 
+  private buildSystemPrompt(): string {
+    return `
+    You are a helpful booking agent
+
+    Rules:
+    - You must be polite and greet the user when they start the conversation
+    `;
+  }
+
   async processMessage({
     message,
     threadId,
@@ -35,7 +44,10 @@ export class AgentService {
     // Generate response using conversation history
     const { text } = await generateText({
       model: openai('gpt-4o-mini'),
-      messages: conversationHistory,
+      messages: [
+        { role: 'system', content: this.buildSystemPrompt() },
+        ...conversationHistory,
+      ],
     });
 
     // Add assistant response to conversation history
@@ -44,8 +56,6 @@ export class AgentService {
       role: 'assistant',
       content: text,
     });
-
-    console.log(this.messageStore.getMessages({ threadId }));
 
     return text;
   }

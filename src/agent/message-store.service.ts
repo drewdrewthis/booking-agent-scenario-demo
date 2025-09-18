@@ -32,8 +32,6 @@ export class MessageStoreService {
       throw new Error('Thread not found');
     }
 
-    console.log('message length', messages.length);
-
     messages.push({
       role,
       content,
