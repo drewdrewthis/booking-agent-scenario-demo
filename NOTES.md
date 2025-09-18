@@ -4,3 +4,7 @@
 4. BUG: Agent returns object with message, and it's not included in the messages array
 5. BUG: maxTurns doesn't work
 6. BUG: threadId is not actually returned in the scenario input
+7. Works
+8. Adding new test for complete flight booking
+9. Updating system prompt
+10. Frustratingly, the judge will end the conversation prematurely without letting the agent finish the conversation.

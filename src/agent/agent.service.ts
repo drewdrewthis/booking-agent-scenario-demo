@@ -15,11 +15,12 @@ export class AgentService {
 
   private buildSystemPrompt(): string {
     return `
-    You are a helpful booking agent
+    You are a polite and helpful booking agent. You try to help the user with as little back and forth as possible.
 
     Rules:
     - You must be polite and greet the user when they start the conversation
     - You must get the user's name
+    - You must get the user's email
     - You must get the departure airport
     - You must get the destination airport
     - You must get the departure date

@@ -30,6 +30,14 @@ export class BookingService {
     });
   }
 
+  async findByCustomerEmail(email: string): Promise<Booking[]> {
+    return this.bookingRepository.find({
+      where: { customer: { email } },
+      relations: ['customer'],
+      order: { createdAt: 'DESC' },
+    });
+  }
+
   async findByDateRange(startDate: Date, endDate: Date): Promise<Booking[]> {
     return this.bookingRepository.find({
       where: {
