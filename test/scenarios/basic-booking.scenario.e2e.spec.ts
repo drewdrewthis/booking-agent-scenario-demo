@@ -28,14 +28,19 @@ describe('Basic Booking Agent Scenario', () => {
     agentAdapter = {
       role: AgentRole.AGENT,
       call: async (input: AgentInput) => {
+        console.log(input.threadId);
         const response = await fetch(`${address}/invoke`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify({ message: input.messages[0] }),
+          body: JSON.stringify({
+            message: input.messages[input.messages.length - 1].content,
+            threadId: input.threadId,
+          }),
         });
-        return await response.json();
+        const result = await response.json();
+        return result.message;
       },
     };
   });
@@ -54,14 +59,14 @@ describe('Basic Booking Agent Scenario', () => {
     const result = await scenario.run({
       name: 'Simple Flight Booking',
       description: 'A simple flight booking conversation',
-      maxTurns: 20,
       agents: [
-        agentAdapter,
         scenario.userSimulatorAgent(),
+        agentAdapter,
         scenario.judgeAgent({
           criteria: ['The agent should be polite and greet the user'],
         }),
       ],
+      script: [scenario.proceed(10)],
     });
 
     console.log(result);
