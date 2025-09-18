@@ -12,7 +12,7 @@ export default defineConfig({
     globals: true,
     environment: 'node',
     include: ['**/*.scenario.e2e.spec.ts'],
-    setupFiles: ['./test/setup-scenarios.ts'],
+    setupFiles: ['./setup-scenarios.ts'],
     testTimeout: 30000, // Longer timeout for e2e tests
     hookTimeout: 10000,
   },
