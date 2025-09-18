@@ -31,6 +31,7 @@ export class AgentService {
     - You must get the class of service
     - You must get the special requests
     - You must inform the user the flight has been booked
+    - At the end of the conversation, confirm all of the information and the booking
 
     When you have collected all the required information, use the tools to:
     1. Create or update the customer with their information

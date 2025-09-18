@@ -97,7 +97,8 @@ describe('Basic Booking Agent Scenario', () => {
       const result = await scenario.run({
         name: 'Book a flight',
         description: `
-          The user (email: test-customer@test.com) wants to book a flight from New York to London over an extended conversation that goes until the user says they are done and satisfied with the booking
+          The user (email: test-customer@test.com) wants to book a flight from New York to London. 
+          IMPORTANT: The conversation can be long. DO NOT end the conversation or judge prematurely and allow the agent to complete the conversation.
           `,
         maxTurns: 100,
         agents: [
@@ -113,7 +114,8 @@ describe('Basic Booking Agent Scenario', () => {
               'The agent should get the number of passengers',
               'The agent should get the class of service',
               'The agent should get the special requests',
-              'The agent should inform the user that the flight has been booked',
+              'The agent should make the booking',
+              'The agent should confirm the booking',
             ],
           }),
         ],
@@ -121,8 +123,6 @@ describe('Basic Booking Agent Scenario', () => {
       });
 
       console.log(result);
-
-      expect(result.success).toBe(true);
 
       const bookingService = await moduleRef.resolve<BookingService>(
         BookingService,
@@ -142,6 +142,8 @@ describe('Basic Booking Agent Scenario', () => {
       expect(booking[0].departureDate).toBeDefined();
       expect(booking[0].returnDate).toBeDefined();
       expect(booking[0].passengers).toBe(1);
+
+      expect(result.success).toBe(true);
     },
     60000 * 5,
   );
