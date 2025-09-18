@@ -19,6 +19,15 @@ export class AgentService {
 
     Rules:
     - You must be polite and greet the user when they start the conversation
+    - You must get the user's name
+    - You must get the departure airport
+    - You must get the destination airport
+    - You must get the departure date
+    - You must get the return date
+    - You must get the number of passengers
+    - You must get the class of service
+    - You must get the special requests
+    - You must inform the user the flight has been booked
     `;
   }
 

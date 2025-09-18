@@ -28,7 +28,6 @@ describe('Basic Booking Agent Scenario', () => {
     agentAdapter = {
       role: AgentRole.AGENT,
       call: async (input: AgentInput) => {
-        console.log(input.threadId);
         const response = await fetch(`${address}/invoke`, {
           method: 'POST',
           headers: {
@@ -54,7 +53,7 @@ describe('Basic Booking Agent Scenario', () => {
     expect(await result.text()).toBe('Hello World!');
   });
 
-  it('should handle a simple flight booking conversation', async () => {
+  it('SCENARIO: Simple flight booking conversation', async () => {
     // Define the booking agent scenario
     const result = await scenario.run({
       name: 'Simple Flight Booking',
@@ -73,4 +72,39 @@ describe('Basic Booking Agent Scenario', () => {
 
     expect(result.success).toBe(true);
   });
+
+  it.only(
+    'SCENARIO: Complete flight booking',
+    async () => {
+      const result = await scenario.run({
+        name: 'Book a flight',
+        description: `
+          The wants to book a flight from New York to London
+          `,
+        maxTurns: 100,
+        agents: [
+          scenario.userSimulatorAgent(),
+          agentAdapter,
+          scenario.judgeAgent({
+            criteria: [
+              "The agent should get the user's name",
+              'The agent should get the departure airport',
+              'The agent should get the destination airport',
+              'The agent should get the departure date',
+              'The agent should get the return date',
+              'The agent should get the number of passengers',
+              'The agent should get the class of service',
+              'The agent should get the special requests',
+              'The agent should inform the user that the flight has been booked',
+            ],
+          }),
+        ],
+      });
+
+      console.log(result);
+
+      expect(result.success).toBe(true);
+    },
+    60000 * 5,
+  );
 });
