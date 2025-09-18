@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest';
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
 import { AppModule } from '../../app.module';
@@ -8,6 +8,7 @@ import scenario, {
   AgentRole,
 } from '@langwatch/scenario';
 import { BookingService } from '../../booking/booking.service';
+import { CustomerService } from '../../customer/customer.service';
 import { TransportationType } from 'src/booking/booking.entity';
 
 describe('Basic Booking Agent Scenario', () => {
@@ -45,6 +46,20 @@ describe('Basic Booking Agent Scenario', () => {
         return result.message;
       },
     };
+  });
+
+  beforeEach(async () => {
+    const bookingService = await moduleRef.resolve<BookingService>(
+      BookingService,
+    );
+    const customerService = await moduleRef.resolve<CustomerService>(
+      CustomerService,
+    );
+
+    // Clear database before each test for clean state
+    // Clear bookings first due to foreign key constraints
+    await bookingService.clear();
+    await customerService.clear();
   });
 
   afterAll(async () => {

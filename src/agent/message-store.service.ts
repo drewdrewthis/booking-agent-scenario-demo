@@ -60,7 +60,7 @@ export class MessageStoreService {
     threadId,
   }: {
     threadId: string;
-  }): Array<{ role: string; content: string }> {
+  }): Array<{ role: 'user' | 'assistant'; content: string }> {
     const messages = this.getMessages({ threadId });
     return messages.map((msg) => ({
       role: msg.role,

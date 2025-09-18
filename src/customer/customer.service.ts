@@ -43,6 +43,25 @@ export class CustomerService {
 
   async delete(id: string): Promise<boolean> {
     const result = await this.customerRepository.delete(id);
-    return result.affected > 0;
+    return (result.affected ?? 0) > 0;
+  }
+
+  async upsert(customerData: Partial<Customer>): Promise<Customer> {
+    if (customerData.email) {
+      const existing = await this.findByEmail(customerData.email);
+      if (existing) {
+        await this.customerRepository.update(existing.id, customerData);
+        const updated = await this.findById(existing.id);
+        if (!updated) {
+          throw new Error('Failed to retrieve updated customer');
+        }
+        return updated;
+      }
+    }
+    return this.create(customerData);
+  }
+
+  async clear(): Promise<void> {
+    await this.customerRepository.query('DELETE FROM customers');
   }
 }

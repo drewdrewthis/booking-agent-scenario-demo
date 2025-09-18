@@ -82,7 +82,7 @@ export class BookingService {
 
   async delete(id: string): Promise<boolean> {
     const result = await this.bookingRepository.delete(id);
-    return result.affected > 0;
+    return (result.affected ?? 0) > 0;
   }
 
   async findAll(): Promise<Booking[]> {
@@ -90,5 +90,9 @@ export class BookingService {
       relations: ['customer'],
       order: { createdAt: 'DESC' },
     });
+  }
+
+  async clear(): Promise<void> {
+    await this.bookingRepository.query('DELETE FROM bookings');
   }
 }
